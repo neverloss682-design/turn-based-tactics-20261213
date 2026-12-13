@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banner of Cinders — Turn-Based Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Banner of Cinders</h1>
+        <p id="mission-line">Mission 1 · Ember Ford</p>
+      </div>
+    </div>
+    <div id="turn-order-wrap">
+      <span id="turn-order-label">TURN ORDER</span>
+      <div id="turn-order" aria-label="Turn order"></div>
+    </div>
+    <div id="top-actions">
+      <div id="phase-pill">PLAYER PHASE · ROUND 1</div>
+      <button id="mute-btn" type="button" title="Toggle sound (M)">Sound On</button>
+      <button id="help-btn" type="button" title="How to play (H)">Help</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-wrap">
+      <canvas id="board" width="720" height="576" aria-label="Tactical grid"></canvas>
+      <div id="board-banner" class="hidden"></div>
+      <div id="legend">
+        <span><i class="sw forest"></i>Forest · cover −30% hit, −2 dmg</span>
+        <span><i class="sw hill"></i>Hill · +1 range, +2 dmg</span>
+        <span><i class="sw water"></i>Water · blocked</span>
+        <span><i class="sw wall"></i>Wall · blocked</span>
+        <span><i class="sw road"></i>Road · fast</span>
+        <span><i class="sw ember"></i>Ember · 3 dmg / turn</span>
+      </div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="objective-panel">
+        <h2 id="objective-title">Objective</h2>
+        <p id="objective-text">Defeat every Ashen raider at the ford.</p>
+        <div id="campaign-track" aria-label="Campaign progress"></div>
+        <div id="score-line">Score 0 · Stars ☆☆☆</div>
+      </section>
+
+      <section class="panel" id="unit-panel">
+        <h2>Selected Unit</h2>
+        <div id="unit-card">Select a blue hero on the grid.</div>
+        <div id="ability-row"></div>
+        <div id="action-row">
+          <button id="undo-btn" type="button">Undo Move</button>
+          <button id="wait-btn" type="button">Wait</button>
+          <button id="end-turn-btn" type="button">End Turn ▸</button>
+        </div>
+      </section>
+
+      <section class="panel" id="forecast-panel">
+        <h2>Combat Forecast</h2>
+        <div id="forecast">Hover an enemy in red range to preview damage, hit chance, cover and counterattack.</div>
+      </section>
+
+      <section class="panel" id="log-panel">
+        <h2>Battle Log</h2>
+        <ol id="battle-log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="controls-bar">
+    <span><b>Click</b> hero, then blue tile to move</span>
+    <span><b>Click</b> red enemy to attack</span>
+    <span><b>1–4</b> select hero</span>
+    <span><b>Q</b> ability</span>
+    <span><b>Space</b> end turn</span>
+    <span><b>Arrows/WASD</b> inspect tile</span>
+    <span><b>R</b> restart mission</span>
+  </footer>
+
+  <div id="overlay" class="hidden" role="dialog" aria-modal="true">
+    <div id="overlay-card">
+      <p id="overlay-kicker">MISSION COMPLETE</p>
+      <h2 id="overlay-title">Ember Ford Held</h2>
+      <div id="overlay-stars">★★★</div>
+      <p id="overlay-body"></p>
+      <div id="overlay-stats"></div>
+      <div id="overlay-actions">
+        <button id="overlay-primary" type="button">Next Mission ▸</button>
+        <button id="overlay-secondary" type="button">Replay Mission</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help" class="hidden" role="dialog" aria-modal="true">
+    <div id="help-card">
+      <h2>How to command the Banner</h2>
+      <ul>
+        <li><b>Move, then strike.</b> Each hero may move once (blue tiles, terrain costs apply) and attack or use an ability once per round.</li>
+        <li><b>Read the forecast.</b> Hovering a target shows damage, hit chance, cover and any counterattack before you commit.</li>
+        <li><b>Terrain decides.</b> Forest grants cover, hills extend range, roads are fast, water and walls block, embers burn whoever ends a turn on them.</li>
+        <li><b>Combine abilities.</b> Shield Wall protects allies, Pierce ignores cover, Fireball splashes a 3×3 area, Mend heals — each on cooldown.</li>
+        <li><b>Win the campaign.</b> Clear Ember Ford, the Ruined Chapel and the Ashen Throne. Stars reward speed and heroes left standing.</li>
+      </ul>
+      <button id="help-close" type="button">Back to Battle</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
